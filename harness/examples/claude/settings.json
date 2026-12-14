@@ -1,0 +1,160 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git status:*)",
+      "Bash(git log:*)",
+      "Bash(git diff:*)",
+      "Bash(git show:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git push)",
+      "Bash(git push origin master)",
+      "Bash(git fetch:*)",
+      "Bash(git pull --rebase:*)",
+      "Bash(git pull -q --rebase:*)",
+      "Bash(python3 04_研究/00_AI研究手法/分散計算/tools/dispatch.py:*)",
+      "Bash(python 04_研究/00_AI研究手法/分散計算/tools/dispatch.py:*)"
+    ],
+    "deny": [
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/session-start-sync.sh\"",
+            "timeout": 90,
+            "statusMessage": "リモートの master を取り込み中"
+          },
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/session-start-refs-intake.sh\"",
+            "timeout": 30,
+            "statusMessage": "文献の入荷を確認中"
+          },
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/session-start-id.sh\"",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/session-start-map-check.sh\"",
+            "timeout": 60,
+            "statusMessage": "総ざらいの地図の検査中"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/require-ready-empty.sh\"",
+            "timeout": 30,
+            "statusMessage": "READY.md の未発注の族を確認中"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Agent",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/require-outlook.sh\"",
+            "timeout": 45,
+            "statusMessage": "発注文の「成算」節を確認中"
+          }
+        ]
+      },
+      {
+        "matcher": "SendMessage",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/require-outlook.sh\"",
+            "timeout": 45,
+            "statusMessage": "G4 の再開の伝言の門を確認中"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/require-jobgate.sh\"",
+            "timeout": 45,
+            "statusMessage": "G4 の計算ジョブの投入の前の検査"
+          },
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/require-bash-gate.sh\"",
+            "timeout": 45,
+            "statusMessage": "G4 の稼働中の同期と締めの旗の門"
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/require-fresh-remote.sh\"",
+            "timeout": 45,
+            "statusMessage": "リモートとの差分を確認中"
+          },
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/require-inbox-processed.sh\"",
+            "timeout": 45,
+            "statusMessage": "INBOX の未処理の規約変更を確認中"
+          },
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/require-bash-gate.sh\"",
+            "timeout": 45,
+            "statusMessage": "G4 の稼働中の同期と締めの旗の門"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/post-refs-intake.sh\"",
+            "timeout": 300,
+            "statusMessage": "入荷した文献を未取得リストから削除中"
+          },
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/post-job-launch.sh\"",
+            "timeout": 20,
+            "statusMessage": "計算ジョブの完了の監視を確認中"
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/post-ctrl-chars.sh\"",
+            "timeout": 20,
+            "statusMessage": "書いたファイルの制御文字を検査中"
+          }
+        ]
+      }
+    ]
+  }
+}

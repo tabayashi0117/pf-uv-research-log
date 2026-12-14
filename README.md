@@ -25,6 +25,7 @@ Pauli–Fierz 模型の紫外の極限についての研究を、[Claude Code](h
 | [catalog/failures_index.md](catalog/failures_index.md) | 失敗の全件の索引 |
 | [data/ledgers/](data/ledgers/README.md) | 台帳の写し(2026-10-27 時点、機械で整理したもの) |
 | [rules/](rules/README.md) | 運用の規則の実物(AI に読ませた文章のまま) |
+| [harness/](harness/README.md) | AI を動かす仕組みの実物(2026-12 時点):起動の手順、書く役と壊す役の指示、論文と Lean 形式化までの流れ、見つかった誤り、設定・フック・プロンプトの写し |
 
 ## English
 
@@ -46,6 +47,7 @@ Both papers were submitted to [Communications in Mathematical Physics](https://l
 | [book/en/03_numerics.md](book/en/03_numerics.md) | Six machines, resource management, job design |
 | [book/en/04_working_with_ai.md](book/en/04_working_with_ai.md) | Division of labour, ledgers, feasibility estimates, all-out attacks, hooks |
 | [catalog/](catalog/failures_index.md), [data/ledgers/](data/ledgers/README.md), [rules/](rules/README.md) | Failure index, ledger copies and rules (Japanese originals) |
+| [harness/](harness/README.md) | The harness as of 2026-12: launching sessions, prover and refuter prompts, from notes to papers and a complete Lean 4 formalization, errors caught, actual config files and prompts (Japanese) |
 
 ## License
 
